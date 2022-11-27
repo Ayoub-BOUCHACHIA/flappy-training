@@ -1,4 +1,6 @@
 import pygame
+from neuralnetwork import NeuralNtwork
+
 
 #VARIABLES
 SCREEN_WIDHT = 400
@@ -39,6 +41,9 @@ class Bird(pygame.sprite.Sprite):
         self.rect = self.image.get_rect()
         self.rect[0] = SCREEN_WIDHT / 6
         self.rect[1] = SCREEN_HEIGHT / 2
+        
+        
+        self.brain = NeuralNtwork()
 
     def update(self):
         self.current_image = (self.current_image + 1) % 3
@@ -47,7 +52,36 @@ class Bird(pygame.sprite.Sprite):
 
         #UPDATE HEIGHT
         self.rect[1] += self.speed
+        if self.rect[1] <0:
+            self.rect[1] = 0
 
+
+    def think(self, pipes):
+        closest = pipes[0]
+        closest_2 = None
+        closestD = self.rect[0] - closest.rect[0]
+        for i in range(1,len(pipes)):
+            distance = self.rect[0] - pipes[i].rect[0]
+            print(pipes[i].rect)
+            if  distance >= 0 and distance < closestD:
+                closest = pipes[i]
+                closestD = distance                
+            if pipes[i].rect[1] != closest.rect[1] and pipes[i].rect[0] == closest.rect[0]:
+                closest_2 = pipes[i]
+                
+        input = [
+            self.rect[1] / SCREEN_HEIGHT,
+            closest.rect[0] / SCREEN_WIDHT,
+            closest.rect[1] / SCREEN_HEIGHT,
+            closest_2.rect[1] / SCREEN_HEIGHT,
+        ]
+        print(input)
+        
+        output = self.brain.predict(input)
+        if output > 0.5:
+            self.bump()
+            return True
+        return False    
     def bump(self):
         self.speed = -SPEED
 
@@ -66,7 +100,7 @@ class Pipe(pygame.sprite.Sprite):
         self. image = pygame.image.load('assets/sprites/pipe-green.png').convert_alpha()
         self.image = pygame.transform.scale(self.image, (PIPE_WIDHT, PIPE_HEIGHT))
 
-
+        self.ysize = ysize
         self.rect = self.image.get_rect()
         self.rect[0] = xpos
 

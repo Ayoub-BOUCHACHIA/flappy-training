@@ -2,7 +2,7 @@ import pygame, random, time
 from pygame.locals import *
 from flappyUtils import *
 
-
+TOTAL = 100
 
 class Game():
     def __init__(self):
@@ -15,8 +15,11 @@ class Game():
         self.BEGIN_IMAGE = pygame.image.load('assets/sprites/message.png').convert_alpha()
 
         self.bird_group = pygame.sprite.Group()
-        self.bird = Bird()
-        self.bird_group.add(self.bird)
+        self.birds = []
+        for i in range(TOTAL):
+            bird = Bird()
+            self.birds.append(bird)
+            self.bird_group.add(bird)
 
         self.ground_group = pygame.sprite.Group()
         
@@ -45,11 +48,6 @@ class Game():
 
         while True:
             clock.tick(15)
-            play = self.bird.think(list(self.pipe_group))
-            if play:
-                pygame.mixer.music.load(wing)
-                pygame.mixer.music.play()
-
             self.screen.blit(self.BACKGROUND, (0, 0))
 
             if self.is_off_screen(self.ground_group.sprites()[0]):
@@ -66,6 +64,12 @@ class Game():
 
                 self.pipe_group.add(pipes[0])
                 self.pipe_group.add(pipes[1])
+
+            for bird in self.birds:
+                play = bird.think(list(self.pipe_group))
+                if play:
+                    pygame.mixer.music.load(wing)
+                    pygame.mixer.music.play()
 
             self.bird_group.update()
             self.ground_group.update()

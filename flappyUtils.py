@@ -25,7 +25,7 @@ pygame.mixer.init()
 class Bird(pygame.sprite.Sprite):
     number_of_birds = 0
 
-    def __init__(self, brain=None):
+    def __init__(self, brain=None, adn=None):
         Bird.number_of_birds += 1
         pygame.sprite.Sprite.__init__(self)
         self.id = Bird.number_of_birds
@@ -50,6 +50,8 @@ class Bird(pygame.sprite.Sprite):
         self.rect[1] = SCREEN_HEIGHT / 2
         if brain:
             self.brain = brain.copy()
+        elif adn is not None:
+            self.brain = NeuralNtwork(weights=adn)
         else:
             self.brain = NeuralNtwork()
 

@@ -3,7 +3,7 @@ from pygame.locals import *
 from flappyUtils import *
 from population import Population
 
-TOTAL = 4
+TOTAL = 50
 
 
 class Game():
@@ -26,7 +26,7 @@ class Game():
             ground = Ground(GROUND_WIDHT * i)
             self.ground_group.add(ground)
 
-        self.population = Population(size=4)
+        self.population = Population(size=TOTAL)
 
     def is_off_screen(self, sprite):
         return sprite.rect[0] < -(sprite.rect[2])
@@ -52,7 +52,7 @@ class Game():
             self.pipe_group.add(pipes[0])
             self.pipe_group.add(pipes[1])
 
-    def lunsh_flappy_game(self, epoch=10):
+    def lunsh_flappy_game(self, epoch=1000):
         for i in range(epoch):
             self.__init(i)
 

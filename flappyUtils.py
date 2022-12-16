@@ -16,6 +16,9 @@ PIPE_HEIGHT = 500
 
 PIPE_GAP = 150
 
+BIRD_WIDHT = 20
+BIRD_HEIGHT = 20
+
 wing = 'assets/audio/wing.wav'
 hit = 'assets/audio/hit.wav'
 
@@ -29,20 +32,13 @@ class Bird(pygame.sprite.Sprite):
         Bird.number_of_birds += 1
         pygame.sprite.Sprite.__init__(self)
         self.id = Bird.number_of_birds
-        self.images = [
-            pygame.image.load(
-                'assets/sprites/bluebird-upflap.png').convert_alpha(),
-            pygame.image.load(
-                'assets/sprites/bluebird-midflap.png').convert_alpha(),
-            pygame.image.load(
-                'assets/sprites/bluebird-downflap.png').convert_alpha()
-        ]
 
         self.speed = SPEED
 
         self.current_image = 0
-        self.image = pygame.image.load(
-            'assets/sprites/bluebird-upflap.png').convert_alpha()
+
+        self.image = pygame.Surface((BIRD_WIDHT, BIRD_HEIGHT))
+        self.image.fill((0, 0, 155))
         self.mask = pygame.mask.from_surface(self.image)
 
         self.rect = self.image.get_rect()
@@ -62,8 +58,6 @@ class Bird(pygame.sprite.Sprite):
         return f'bird ({self.id})'
 
     def update(self):
-        self.current_image = (self.current_image + 1) % 3
-        self.image = self.images[self.current_image]
         self.speed += GRAVITY
 
         #UPDATE HEIGHT
@@ -100,10 +94,6 @@ class Bird(pygame.sprite.Sprite):
     def bump(self):
         self.speed = -SPEED
 
-    def begin(self):
-        self.current_image = (self.current_image + 1) % 3
-        self.image = self.images[self.current_image]
-
     def update_score(self):
         self.score += 1
 
@@ -116,10 +106,8 @@ class Pipe(pygame.sprite.Sprite):
     def __init__(self, inverted, xpos, ysize):
         pygame.sprite.Sprite.__init__(self)
 
-        self.image = pygame.image.load(
-            'assets/sprites/pipe-green.png').convert_alpha()
-        self.image = pygame.transform.scale(self.image,
-                                            (PIPE_WIDHT, PIPE_HEIGHT))
+        self.image = pygame.Surface((PIPE_WIDHT, PIPE_HEIGHT))
+        self.image.fill((0, 0, 155))
 
         self.ysize = ysize
         self.rect = self.image.get_rect()
@@ -135,6 +123,27 @@ class Pipe(pygame.sprite.Sprite):
 
     def update(self):
         self.rect[0] -= GAME_SPEED
+
+
+class Ground_2(pygame.sprite.Sprite):
+
+    def __init__(self) -> None:
+        pygame.sprite.Sprite.__init__(self)
+        self.GROUND_HEIGHT = GROUND_HEIGHT
+        self.SCREEN_HEIGHT = SCREEN_HEIGHT
+        self.image = pygame.Surface((GROUND_WIDHT, GROUND_HEIGHT))
+        self.image.fill((0, 155, 10))
+        self.mask = pygame.mask.from_surface(self.image)
+
+        self.rect = self.image.get_rect()
+        self.rect[1] = SCREEN_HEIGHT - GROUND_HEIGHT
+
+    def is_colise(self, birds):
+        bird_c_ground = []
+        for bird in birds:
+            if bird.rect[1] >= (self.SCREEN_HEIGHT - self.GROUND_HEIGHT):
+                bird_c_ground.append(bird)
+        return bird_c_ground
 
 
 class Ground(pygame.sprite.Sprite):

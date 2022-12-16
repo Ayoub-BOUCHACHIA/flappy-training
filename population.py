@@ -28,7 +28,7 @@ class Population():
             sum += bird.score
 
         for bird in self.saved_birds:
-            bird.fitness = bird.score / sum
+            bird.fitness = bird.score / sum if sum else 0
         self.saved_birds.sort(key=lambda x: x.fitness)
         return self.saved_birds
 
@@ -45,21 +45,21 @@ class Population():
         new_bird_2.mutate(0.1)
         return [new_bird_1, new_bird_2]
 
-    def get_one_from_population(self):
+    # def get_one_from_population(self):
 
-        index = 0
+    #     index = 0
 
-        r = random.random()
-        if r > 0.5:
-            r -= self.saved_birds[index].fitness
-            index += 1
+    #     r = random.random()
+    #     if r > 0.5:
+    #         r -= self.saved_birds[index].fitness
+    #         index += 1
 
-        index -= 1
+    #     index -= 1
 
-        bird = self.saved_birds[index]
-        child = Bird(bird.brain)
-        child.mutate(0.1)
-        return child
+    #     bird = self.saved_birds[index]
+    #     child = Bird(bird.brain)
+    #     child.mutate(0.1)
+    #     return child
 
     def get_birds(self):
         return self.population

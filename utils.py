@@ -1,13 +1,13 @@
-from conf_game import random, SCREEN_HEIGHT, PIPE_GAP
+from conf_game import PIPE_GAP, SCREEN_HEIGHT, random
 from pipe import Pipe
 
 
 def is_off_screen(sprite):
-    return sprite.rect[0] < -(sprite.rect[2])
+    return sprite.rect.right < 0
 
 
 def get_random_pipes(xpos):
-    size = random.randint(100, 300)
-    pipe = Pipe(False, xpos, size)
-    pipe_inverted = Pipe(True, xpos, SCREEN_HEIGHT - size - PIPE_GAP)
-    return pipe, pipe_inverted
+    size = random.randint(150, 320)
+    pipe_bottom = Pipe(False, xpos, size)
+    pipe_top = Pipe(True, xpos, SCREEN_HEIGHT - size - PIPE_GAP)
+    return pipe_bottom, pipe_top

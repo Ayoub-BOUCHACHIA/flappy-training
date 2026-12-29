@@ -1,20 +1,33 @@
-from conf_game import pygame, GROUND_HEIGHT, GROUND_WIDHT, SCREEN_HEIGHT, GAME_SPEED
+from conf_game import (
+    GAME_SPEED,
+    GROUND_HEIGHT,
+    GROUND_WIDTH,
+    SCREEN_HEIGHT,
+    asset_path,
+    pygame,
+)
+
+_GROUND_IMAGE = None
+
+
+def _load_ground_image():
+    global _GROUND_IMAGE
+    if _GROUND_IMAGE is None:
+        raw = pygame.image.load(asset_path("sprites", "base.png")).convert_alpha()
+        _GROUND_IMAGE = pygame.transform.scale(raw, (GROUND_WIDTH, GROUND_HEIGHT))
+    return _GROUND_IMAGE
 
 
 class Ground(pygame.sprite.Sprite):
 
     def __init__(self, xpos):
-        pygame.sprite.Sprite.__init__(self)
-        self.image = pygame.image.load(
-            'assets/sprites/base.png').convert_alpha()
-        self.image = pygame.transform.scale(self.image,
-                                            (GROUND_WIDHT, GROUND_HEIGHT))
-
+        super().__init__()
+        self.image = _load_ground_image()
         self.mask = pygame.mask.from_surface(self.image)
 
         self.rect = self.image.get_rect()
-        self.rect[0] = xpos
-        self.rect[1] = SCREEN_HEIGHT - GROUND_HEIGHT
+        self.rect.x = xpos
+        self.rect.y = SCREEN_HEIGHT - GROUND_HEIGHT
 
     def update(self):
-        self.rect[0] -= GAME_SPEED
+        self.rect.x -= GAME_SPEED

@@ -1,15 +1,15 @@
 [NEAT]
-# determines the fact that we need the best birds
-fitness_criterion     = max 
-# the fitness level we want before we terminate the program
-fitness_threshold     = 1000 
-pop_size              = 15
-# even if all the species become simultaneously extinct due to stagnation, no new random population will be created
-reset_on_extinction   = False
+# Maximize fitness to select the best-performing birds
+fitness_criterion      = max
+# Stop training once a bird reaches this fitness score
+fitness_threshold      = 250
+pop_size               = 20
+# Stop if all species become extinct due to stagnation
+reset_on_extinction    = False
+no_fitness_termination = False
 
 [DefaultGenome]
 activation_default      = tanh
-# does not change to another activation function when a new population is created
 activation_mutate_rate  = 0.0
 activation_options      = tanh
 
@@ -54,8 +54,8 @@ response_replace_rate   = 0.0
 
 weight_init_mean        = 0.0
 weight_init_stdev       = 1.0
-weight_max_value        = 30
-weight_min_value        = -30
+weight_max_value        = 30.0
+weight_min_value        = -30.0
 weight_mutate_power     = 0.5
 weight_mutate_rate      = 0.8
 weight_replace_rate     = 0.1
